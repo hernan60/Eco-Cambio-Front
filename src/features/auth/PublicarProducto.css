@@ -1,0 +1,119 @@
+/* PublicarProducto.css */
+.publicar-container {
+  width: 100%;
+  min-height: 100vh;              /* ocupa al menos toda la pantalla */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;        /* el fondo ya lo maneja index.css */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Header: logo y título arriba */
+.publicar-header {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-top: 8px;
+}
+
+/* Logo centrado */
+.publicar-logo img {
+  width: 110px;
+  height: auto;
+  display: block;
+  margin: 6px auto;
+}
+
+/* Título */
+.publicar-title {
+  font-size: 1.6rem;
+  margin: 8px 0 10px;
+  color: #014d1e;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Main (solo para separar semánticamente) */
+.publicar-main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Formulario (SIN scroll interno) */
+.publicar-form {
+  width: 100%;
+  max-width: 650px;         /* ajusta a 450px si prefieres más estrecho */
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 48px;      /* espacio para scrollear hasta final */
+  box-sizing: border-box;
+}
+
+/* Inputs y labels */
+.publicar-form label {
+  display: block;
+  margin: 10px 0 6px;
+  font-weight: 600;
+  color: #0f5c34;
+}
+.publicar-form input,
+.publicar-form textarea,
+.publicar-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #cfe9d6;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Textarea */
+.publicar-form textarea { min-height: 100px; resize: vertical; }
+
+/* Foto */
+.foto-box {
+  border: 2px dashed #6fcf97;
+  border-radius: 10px;
+  text-align: center;
+  padding: 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  background: #f8fff8;
+}
+.foto-label { cursor: pointer; color: #2e7d32; font-weight: 600; }
+.preview { margin-top: 10px; max-width: 100%; border-radius: 8px; display: block; }
+
+/* Radios y layout */
+.radio-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.col { flex: 1; min-width: 150px; }
+
+/* Botón */
+.btn-publicar {
+  width: 100%;
+  background: #027a48;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.btn-publicar:hover { background: #014d1e; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .publicar-form { padding: 18px; max-width: 100%; }
+  .publicar-logo img { width: 90px; }
+  .publicar-title { font-size: 1.3rem; }
+  .col { min-width: 100%; } /* columnas apilan en móvil */
+}

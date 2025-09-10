@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #fffdd9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.login-container {
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+  position: relative;
+}
+
+.logo img {
+  width: 220px;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.input-group {
+  display: flex;
+  align-items: center;
+  border: 2px solid #4caf50;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 15px;
+  background: #fff;
+}
+
+.input-group .icon {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  background: transparent;
+}
+
+/* Botón */
+.btn {
+  width: 100%;
+  background: #0b6623;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #095a1c;
+}
+
+/* Links */
+.links {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.links a {
+  color: #0b6623;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* Plantas decorativas */
+.plants {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.plant-left {
+  width: 60px;
+}
+
+.plant-right {
+  width: 60px;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 15px;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+
+  .input-group input {
+    font-size: 13px;
+  }
+
+  .plant-left,
+  .plant-right {
+    width: 45px;
+  }
+}

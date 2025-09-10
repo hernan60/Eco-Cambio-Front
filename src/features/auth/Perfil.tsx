@@ -1,0 +1,37 @@
+import React from "react";
+import "./Perfil.css";
+import ecoLogo from "/eco-logo.png"; // Usa tu logo en public
+
+export default function Perfil() {
+  return (
+    <div className="perfil-container">
+      {/* Logo */}
+      <div className="perfil-logo">
+        <img src={ecoLogo} alt="Eco Cambio Logo" />
+      </div>
+
+      {/* Título */}
+      <h2 className="perfil-title">Mi perfil</h2>
+
+      {/* Opciones */}
+      <div className="perfil-menu">
+        <button className="perfil-item">
+          <span className="icon">📧</span> Correo
+        </button>
+        <button className="perfil-item">
+          <span className="icon">📰</span> Mis publicaciones
+        </button>
+        <button className="perfil-item">
+          <span className="icon">🛒</span> Mis compras
+        </button>
+        <button className="perfil-item">
+          <span className="icon">📜</span> Política de privacidad
+        </button>
+        <button className="perfil-item">
+          <span className="icon">💬</span> Mensajes
+        </button>
+        <button className="perfil-item cerrar">Cerrar sesión</button>
+      </div>
+    </div>
+  );
+}

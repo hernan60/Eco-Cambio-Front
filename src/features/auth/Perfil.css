@@ -1,0 +1,94 @@
+.perfil-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Logo */
+.perfil-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.perfil-logo img {
+  width: 120px;   /* 👈 más pequeño */
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Título */
+.perfil-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Contenedor menú */
+.perfil-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;  /* 👈 menos espacio entre botones */
+  width: 100%;
+  max-width: 320px; /* 👈 más compacto */
+}
+
+/* Items */
+.perfil-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #ffffff;
+  border: 2px solid #a5d6a7;
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem; /* 👈 más pequeños */
+  font-size: 0.95rem; /* 👈 fuente un poquito más pequeña */
+  font-weight: 500;
+  color: #2e7d32;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.perfil-item:hover {
+  background: #e8f5e9;
+  transform: scale(1.02);
+}
+
+/* Iconos */
+.icon {
+  font-size: 1rem;
+}
+
+/* Botón cerrar sesión */
+.cerrar {
+  border-color: #ef5350;
+  color: #c62828;
+}
+
+.cerrar:hover {
+  background: #ffebee;
+}
+
+/* 🌍 Responsive */
+@media (max-width: 600px) {
+  .perfil-title {
+    font-size: 1.2rem;
+  }
+
+  .perfil-item {
+    font-size: 0.85rem;
+    padding: 0.55rem 0.8rem;
+  }
+
+  .icon {
+    font-size: 0.9rem;
+  }
+}
