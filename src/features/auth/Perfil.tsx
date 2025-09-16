@@ -1,4 +1,3 @@
-import React from "react";
 import "./Perfil.css";
 import ecoLogo from "/eco-logo.png"; // Usa tu logo en public
 

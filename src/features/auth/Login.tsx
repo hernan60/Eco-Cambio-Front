@@ -2,12 +2,40 @@ import { useState } from "react";
 import "./Login.css";
 
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [correo, setCorreo] = useState("");
+  const [contrasena, setContrasena] = useState("");
+  const [mensaje, setMensaje] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Correo:", email, "Contraseña:", password);
+
+    try {
+      const response = await fetch("http://localhost:3000/user/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          correo: correo.trim(),
+          contrasena: contrasena,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setMensaje("❌ " + (data.message || "Error al iniciar sesión"));
+        throw new Error(data.message);
+      }
+
+      // Guardar token en localStorage
+      localStorage.setItem("token", data.createToken);
+
+      setMensaje("✅ Bienvenido " + data.login.nombre);
+      console.log("Usuario logueado:", data);
+    } catch (error) {
+      console.error("Error en login:", error);
+    }
   };
 
   return (
@@ -20,12 +48,12 @@ function Login() {
       {/* Formulario */}
       <form className="login-form" onSubmit={handleSubmit}>
         <div className="input-group">
-          <span className="icon">👤</span>
+          <span className="icon">✉️</span>
           <input
             type="email"
             placeholder="Correo"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={correo}
+            onChange={(e) => setCorreo(e.target.value)}
             required
           />
         </div>
@@ -35,8 +63,8 @@ function Login() {
           <input
             type="password"
             placeholder="Contraseña"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            value={contrasena}
+            onChange={(e) => setContrasena(e.target.value)}
             required
           />
         </div>
@@ -46,12 +74,14 @@ function Login() {
         </button>
       </form>
 
+      {/* Mensaje de feedback */}
+      {mensaje && <p className="login-message">{mensaje}</p>}
+
       {/* Links */}
       <div className="links">
         <a href="#">Registrarse</a>
         <a href="#">¿Olvidaste la contraseña?</a>
       </div>
-     
     </div>
   );
 }

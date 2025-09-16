@@ -1,4 +1,3 @@
-import React from "react";
 import "./Producto_descripcion.css";
 
 export default function ProductDescription() {
@@ -9,7 +8,7 @@ export default function ProductDescription() {
       {/* Imagen desde la web */}
       <div className="product-image">
         <img
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Tshirt.svg/640px-Tshirt.svg.png"
+          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"
           alt="Camiseta ecológica"
         />
       </div>

@@ -18,7 +18,7 @@ function App() {
           <Route path="/crear-cuenta" element={<CrearCuenta />} />
           <Route path="/olvido-contrasena" element={<OlvidoContrasena />} />
           <Route path="/productos" element={<Productos />} />
-          <Route path="/producto-descripcion" element={<ProductDescription />} />
+          <Route path="/producto_descripcion" element={<ProductDescription />} />
           <Route path="/perfil" element={<Perfil />} /> 
           <Route path="/publicar-producto" element={<PublicarProducto />} /> 
         </Routes>
