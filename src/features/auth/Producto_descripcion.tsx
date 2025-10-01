@@ -1,39 +1,47 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import "./Producto_descripcion.css";
 
 export default function ProductDescription() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const producto = location.state; // 👈 Aquí llega el producto seleccionado
+
+  if (!producto) {
+    return (
+      <div className="product-container">
+        <h2>No se encontró el producto</h2>
+        <button onClick={() => navigate("/productos")}>⬅️ Volver</button>
+      </div>
+    );
+  }
+
   return (
     <div className="product-container">
       <h2 className="product-title">Descripción del producto</h2>
 
-      {/* Imagen desde la web */}
+      {/* Imagen dinámica */}
       <div className="product-image">
-        <img
-          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"
-          alt="Camiseta ecológica"
-        />
+        <img src={producto.imagen} alt={producto.nombre} />
       </div>
 
-      {/* Contenido */}
+      {/* Contenido dinámico */}
       <div className="product-info">
         <h3 className="product-name">
-          Camiseta ecológica reciclada <br />
-          <span className="product-price">$10.000 COP</span>
+          {producto.nombre} <br />
+          <span className="product-price">{producto.precio}</span>
         </h3>
 
-        <p className="product-description">
-          Esta camiseta está hecha con materiales 100% reciclados y teñida con
-          tintes naturales. Perfecta para quienes buscan vestir con estilo y
-          cuidar el planeta. Está en excelente estado y lista para una segunda
-          vida.
-        </p>
+        <p className="product-description">{producto.descripcion}</p>
 
         <p className="product-meta">
-          <strong>Condición:</strong> Usado en buen estado <br />
-          <strong>Ubicación:</strong> Medellín
+          <strong>Ubicación:</strong> {producto.ubicacion}
         </p>
 
-        {/* Ícono de carrito */}
         <div className="cart-icon">🛒</div>
+
+        <button className="btn-volver" onClick={() => navigate("/productos")}>
+          ⬅️ Volver
+        </button>
       </div>
     </div>
   );

@@ -1,0 +1,105 @@
+/* Fondo */
+.forgot-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  
+}
+
+/* Tarjeta */
+.forgot-card {
+  background: #fffbea;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Icono */
+.icon-lock {
+  font-size: 48px;
+  margin-bottom: 1rem;
+  color: #004d00;
+}
+
+/* Título */
+.forgot-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #003300;
+}
+
+/* Texto */
+.forgot-card p {
+  font-size: 0.95rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+/* Input */
+.form-forgot input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #004d00;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  outline: none;
+}
+
+.form-forgot input:focus {
+  border-color: #008000;
+  box-shadow: 0 0 4px #00800066;
+}
+
+/* Botón */
+.form-forgot button {
+  width: 100%;
+  padding: 0.9rem;
+  background: #004d00;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.form-forgot button:hover {
+  background: #006600;
+}
+
+/* Link */
+.back-link {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #003300;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* 📱 Responsividad */
+@media (max-width: 480px) {
+  .forgot-card {
+    padding: 1.5rem;
+  }
+
+  .forgot-card h2 {
+    font-size: 1.3rem;
+  }
+
+  .form-forgot input,
+  .form-forgot button {
+    font-size: 0.9rem;
+    padding: 0.7rem;
+  }
+}

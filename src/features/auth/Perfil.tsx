@@ -1,7 +1,18 @@
 import "./Perfil.css";
 import ecoLogo from "/eco-logo.png"; // Usa tu logo en public
+import { useNavigate } from "react-router-dom";
 
 export default function Perfil() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    // Aquí puedes limpiar el localStorage si guardas el token
+    localStorage.removeItem("token");
+
+    // Redirigir al inicio
+    navigate("/");
+  };
+
   return (
     <div className="perfil-container">
       {/* Logo */}
@@ -29,7 +40,9 @@ export default function Perfil() {
         <button className="perfil-item">
           <span className="icon">💬</span> Mensajes
         </button>
-        <button className="perfil-item cerrar">Cerrar sesión</button>
+        <button className="perfil-item cerrar" onClick={handleLogout}>
+          Cerrar sesión
+        </button>
       </div>
     </div>
   );

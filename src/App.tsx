@@ -6,6 +6,7 @@ import Productos from "./features/auth/Productos";
 import ProductDescription from "./features/auth/Producto_descripcion";
 import Perfil from "./features/auth/Perfil"; 
 import PublicarProducto from "./features/auth/PublicarProducto";
+import RecuperaContrasena from "./features/auth/RecuperaContrasena";
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/crear-cuenta" element={<CrearCuenta />} />
           <Route path="/olvido-contrasena" element={<OlvidoContrasena />} />
+          <Route path="/RecuperaContrasena" element={<RecuperaContrasena/>} />
           <Route path="/productos" element={<Productos />} />
           <Route path="/producto_descripcion" element={<ProductDescription />} />
           <Route path="/perfil" element={<Perfil />} /> 

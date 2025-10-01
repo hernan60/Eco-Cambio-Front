@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom"; // 👈 Importar useNavigate
 import "./Login.css";
 
 function Login() {
   const [correo, setCorreo] = useState("");
   const [contrasena, setContrasena] = useState("");
   const [mensaje, setMensaje] = useState("");
+  const navigate = useNavigate(); // 👈 Inicializar
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,6 +35,9 @@ function Login() {
 
       setMensaje("✅ Bienvenido " + data.login.nombre);
       console.log("Usuario logueado:", data);
+
+      // 👇 Redirigir a productos si login es exitoso
+      navigate("/productos"); 
     } catch (error) {
       console.error("Error en login:", error);
     }
@@ -79,8 +84,8 @@ function Login() {
 
       {/* Links */}
       <div className="links">
-        <a href="#">Registrarse</a>
-        <a href="#">¿Olvidaste la contraseña?</a>
+        <a href="/crear-cuenta">Registrarse</a>
+        <a href="/RecuperaContrasena">¿Olvidaste la contraseña?</a>
       </div>
     </div>
   );
